@@ -6,6 +6,7 @@ import { Hero } from '@/components/Hero'
 import { SectionNav } from '@/components/SectionNav'
 import { SnapScope } from '@/components/SnapScope'
 import { ProjectCard } from '@/components/ProjectCard'
+import { SectionHeader } from '@/components/SectionHeader'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { generateSEO } from '@/lib/seo'
 import { Metadata } from 'next'
@@ -28,7 +29,11 @@ export default function HomePage() {
         className="snap-section section-padding lg:flex lg:min-h-screen lg:flex-col lg:justify-start lg:pt-16"
       >
         <div className="mx-auto max-w-6xl">
-          <SectionHeader title="Selected work" link={{ href: '/projects', label: 'All projects' }} />
+          <SectionHeader
+            index="01"
+            title="Selected work"
+            link={{ href: '/projects', label: 'All projects' }}
+          />
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, i) => (
               <ProjectCard key={project.slug} project={project} index={i} />
@@ -43,7 +48,7 @@ export default function HomePage() {
         className="snap-section section-padding lg:flex lg:min-h-screen lg:flex-col lg:justify-start lg:pt-16"
       >
         <div className="mx-auto max-w-6xl">
-          <SectionHeader title="Toolkit" />
+          <SectionHeader index="02" title="Toolkit" />
           <div className="mt-12 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
             {skillsData.map((category) => (
               <div key={category.name}>
@@ -70,7 +75,7 @@ export default function HomePage() {
         className="snap-section section-padding lg:flex lg:min-h-screen lg:flex-col lg:justify-start lg:pt-16"
       >
         <div className="mx-auto max-w-6xl">
-          <SectionHeader title="Writing" link={{ href: '/blog', label: 'All notes' }} />
+          <SectionHeader index="03" title="Writing" link={{ href: '/blog', label: 'All notes' }} />
           <div className="mt-8">
             {blogPosts.map((post) => (
               <Link
@@ -119,32 +124,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-    </div>
-  )
-}
-
-/* ---- Minimal section header ---- */
-function SectionHeader({
-  title,
-  link,
-}: {
-  title: string
-  link?: { href: string; label: string }
-}) {
-  return (
-    <div className="flex items-end justify-between gap-6 border-b border-line pb-5">
-      <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-        {title}
-      </h2>
-      {link && (
-        <Link
-          href={link.href}
-          className="inline-flex shrink-0 items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
-        >
-          {link.label}
-          <ArrowUpRight className="h-4 w-4" />
-        </Link>
-      )}
     </div>
   )
 }
