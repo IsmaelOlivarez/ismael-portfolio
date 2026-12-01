@@ -7,8 +7,13 @@ export function ProjectCard({ project }: { project: ProjectFrontmatter; index?: 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card group flex h-full flex-col p-6 hover:border-ink/25 focus-visible:outline-none"
+      className="card group relative flex h-full flex-col overflow-hidden p-6 hover:border-ink/25 focus-visible:outline-none"
     >
+      {/* Accent hairline draws across the top on hover — same line-work language as the section rules. */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100 motion-reduce:transition-none"
+      />
       <div>
         <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-ink transition-colors group-hover:text-accent">
           {project.title}
